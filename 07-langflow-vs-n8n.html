@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Langflow vs n8n</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/white.min.css">
+<style>
+        :root {
+            --brand: #14365c;
+            --brand-light: #2b5c94;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+        
+        .reveal {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 32px;
+            font-weight: 300;
+            color: #2c3e50;
+            overflow: hidden;
+        }
+        
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--brand);
+            margin-bottom: 0.5em;
+        }
+        
+        .reveal h1 {
+            font-size: 1.7em;
+            margin-bottom: 0.2em;
+        }
+        
+        .reveal h2 {
+            font-size: 1.3em;
+            margin-bottom: 0.2em;
+        }
+        
+        .reveal h3 {
+            font-size: 1.0em;
+            margin-bottom: 0.1em;
+        }
+        
+        .reveal .slides section {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-height: 100%;
+        }
+        
+        /* Ensure content fits within viewport */
+        .reveal .slides {
+            height: 100%;
+            width: 100%;
+        }
+        
+        .reveal .title-slide {
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .reveal code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.85em;
+        }
+        
+        .reveal pre {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin: 10px 0;
+            width: 100%;
+            background-color: #272822;
+            padding: 0;
+            overflow: visible;
+            font-size: 0.5625em; /* 18px code floor (theme default is 0.55em) */
+        }
+        
+        .reveal pre code {
+            padding: 12px 15px;
+            font-size: 1em;
+            line-height: 1.2;
+            max-height: none;
+            overflow-y: auto;
+            overflow-x: auto;
+            word-wrap: normal;
+            white-space: pre;
+            display: block;
+            background-color: #272822 !important;
+            border: none;
+            color: #f8f8f2 !important;
+            scrollbar-width: thin;
+            scrollbar-color: var(--brand) rgba(255,255,255,0.1);
+            visibility: visible !important;
+        }
+        
+        .reveal .two-column {
+            display: flex;
+            gap: 40px;
+            height: calc(100% - 120px);
+        }
+        
+        .reveal .column {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .reveal .three-column {
+            display: flex;
+            gap: 20px;
+            height: calc(100% - 120px);
+        }
+        
+        .reveal .three-column .column {
+            flex: 1;
+        }
+        
+        .reveal .highlight {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 4px solid var(--warning-color);
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            font-size: 0.75em;
+            line-height: 1.25;
+        }
+        
+        .reveal .danger {
+            background: linear-gradient(135deg, #f8d7da 0%, #fab1a0 100%);
+            border-left: 4px solid var(--danger-color);
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            font-size: 0.75em;
+            line-height: 1.25;
+        }
+        
+        .reveal .success {
+            background: linear-gradient(135deg, #d4edda 0%, #a8e6cf 100%);
+            border-left: 4px solid var(--success-color);
+            padding: 4px 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            font-size: 0.75em;
+            line-height: 1.25;
+        }
+        
+        .reveal .terraform-logo {
+            background: var(--brand);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .reveal ul, .reveal ol {
+            font-size: 0.75em;
+            line-height: 1.25;
+            margin: 0.2em 0 0.2em 0.5em;
+        }
+        
+        .reveal li {
+            margin-bottom: 2px;
+        }
+
+        /* Lists nested in lists or callout boxes keep the 24px body size (no compounding) */
+        .reveal li ul, .reveal li ol,
+        .reveal .highlight ul, .reveal .highlight ol,
+        .reveal .danger ul, .reveal .danger ol,
+        .reveal .success ul, .reveal .success ol {
+            font-size: 1em;
+        }
+
+        .reveal .highlight p, .reveal .danger p, .reveal .success p {
+            margin: 0.2em 0;
+        }
+        
+        .reveal .fragment {
+            transition: all 0.3s ease;
+        }
+        
+        .reveal .subtitle {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        
+        .reveal .emoji {
+            font-size: 1.2em;
+        }
+        
+        .reveal .architecture-diagram {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.625em;
+            line-height: 1.3;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .reveal .command-demo {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.625em;
+            line-height: 1.3;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        
+        .reveal .progress-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--brand);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            z-index: 1000;
+        }
+
+        /* Enhanced Responsive Design for Better Screen Fit */
+        @media screen and (max-width: 1024px) {
+            .reveal {
+                font-size: 24px;
+            }
+            
+            .reveal .two-column,
+            .reveal .three-column {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .reveal .slides section {
+                padding: 8px;
+            }
+            
+        }
+
+        @media screen and (max-width: 768px) {
+            .reveal {
+                font-size: 22px;
+            }
+            
+            .reveal h1 {
+                font-size: 1.8em;
+            }
+            
+            .reveal h2 {
+                font-size: 1.4em;
+            }
+            
+            .reveal h3 {
+                font-size: 1.1em;
+            }
+            
+            .reveal .slides section {
+                padding: 6px;
+            }
+            
+        }
+
+        /* Content overflow prevention */
+        .reveal section {
+            overflow-x: auto;
+            overflow-y: auto;
+        }
+        
+        .reveal pre {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        
+        .reveal table {
+            font-size: 0.75em;
+            overflow-x: auto;
+            display: block;
+            white-space: nowrap;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .reveal table th, .reveal table td {
+            padding: 4px 6px;
+            border: 1px solid #ddd;
+            font-size: inherit;
+        }
+        
+        /* Webkit scrollbar styling */
+        .reveal pre code::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        .reveal pre code::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        
+        .reveal pre code::-webkit-scrollbar-thumb {
+            background: var(--brand);
+            border-radius: 4px;
+        }
+        
+        .reveal pre code::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-light);
+        }
+        
+        /* Lab callout slide optimization */
+        .reveal .lab-callout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            overflow: auto;
+            padding: 10px;
+        }
+        
+        .reveal .lab-callout h1 {
+            font-size: 1.3em;
+            margin-bottom: 0.1em;
+            line-height: 1.2;
+        }
+        
+        .reveal .lab-callout h2 {
+            font-size: 1.0em;
+            margin-bottom: 0.1em;
+            line-height: 1.2;
+        }
+        
+        .reveal .lab-callout h3 {
+            font-size: 0.9em;
+            margin-bottom: 0.1em;
+            line-height: 1.2;
+        }
+        
+        .reveal .lab-callout ul {
+            font-size: 0.7em;
+            line-height: 1.2;
+            margin: 0.2em 0;
+        }
+        
+        .reveal .lab-callout li {
+            margin: 0.1em 0;
+        }
+        
+        .reveal .lab-callout > div {
+            padding: 8px;
+            max-width: 95%;
+        }
+        
+        .reveal .lab-callout div[style*="background: rgba(255,255,255,0.1)"] {
+            padding: 12px !important;
+        }
+        
+        .reveal .lab-callout div[style*="background: rgba(255,193,7,0.2)"] {
+            padding: 10px !important;
+        }
+        
+        .reveal .lab-callout p {
+            margin: 0.2em 0;
+            font-size: 0.9em;
+        }
+        
+        /* Enhanced responsive design for lab callouts */
+        @media screen and (max-width: 1024px) {
+            .reveal .lab-callout h1 {
+                font-size: 1.2em;
+            }
+            
+            .reveal .lab-callout h2 {
+                font-size: 0.95em;
+            }
+            
+            .reveal .lab-callout ul {
+                font-size: 0.7em;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .reveal .lab-callout h1 {
+                font-size: 1.1em;
+            }
+            
+            .reveal .lab-callout h2 {
+                font-size: 0.9em;
+            }
+            
+            .reveal .lab-callout ul {
+                font-size: 0.7em;
+            }
+        }
+    
+        .reveal table { display: table; white-space: normal; font-size: 0.68em; }
+        .reveal table th { background: var(--brand); color: #fff; text-align: left; }
+        .reveal table td { vertical-align: top; }
+        .reveal .src { font-size: 0.7em; line-height: 1.8; }
+    </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section class="title-slide">
+<h1><span class="emoji">⚖️</span> Langflow vs n8n</h1>
+<p class="subtitle">Two visual builders for agents and automation</p>
+<div class="highlight"><p><strong>Bottom line:</strong> Langflow is for designing how an AI agent thinks. n8n is for putting that agent to work across business systems.</p></div>
+</section>
+<section>
+<h2><span class="emoji">🔍</span> At a glance: what they are</h2>
+<table>
+<tr><th></th><th>Langflow</th><th>n8n</th></tr>
+<tr><td>Purpose</td><td>Build AI agents and retrieval (RAG) apps</td><td>Automate workflows across apps, with AI as one step</td></tr>
+<tr><td>Typical user</td><td>AI builders and Python teams</td><td>Operations, IT and automation teams</td></tr>
+<tr><td>AI depth</td><td>The core of the product</td><td>AI Agent node among many others</td></tr>
+<tr><td>Connectors</td><td>Mostly AI models, data stores and tools</td><td>Hundreds of business apps</td></tr>
+<tr><td>Starting a flow</td><td>Chat, API or webhook</td><td>Schedule, webhook, app events, forms, chat</td></tr>
+<tr><td>Custom code</td><td>Python</td><td>JavaScript and Python</td></tr>
+</table>
+</section>
+<section>
+<h2><span class="emoji">🧩</span> At a glance: how they run</h2>
+<table>
+<tr><th></th><th>Langflow</th><th>n8n</th></tr>
+<tr><td>Testing</td><td>Playground, traces, evaluations</td><td>Run history, data at every step, evaluations</td></tr>
+<tr><td>Human approval</td><td>Yes</td><td>Yes, including per tool</td></tr>
+<tr><td>MCP</td><td>Client and server</td><td>Client and server</td></tr>
+<tr><td>License</td><td>Open source (MIT)</td><td>Fair-code (Sustainable Use License), not open source</td></tr>
+<tr><td>Hosting and cost</td><td>Desktop or self-host; software is free</td><td>Self-host (free for internal use) or paid cloud</td></tr>
+<tr><td>Backer</td><td>IBM (acquired DataStax, 2025)</td><td>n8n</td></tr>
+</table>
+</section>
+<section>
+<h2><span class="emoji">📈</span> Popularity</h2>
+<table>
+<tr><th></th><th>Langflow</th><th>n8n</th></tr>
+<tr><td>GitHub stars</td><td>about 157,000</td><td>about 214,000</td></tr>
+</table>
+<div class="highlight"><p>December 2026, third-party listings. Stars measure interest, not active use; no reliable user counts were found for either.</p></div>
+</section>
+<section>
+<h2><span class="emoji">💪</span> Strengths and limits</h2>
+<div class="two-column"><div class="column"><h3>Langflow</h3><div class="success"><p><strong>Strengths</strong></p><ul><li>Makes prompts, memory and tools visible</li><li>Fast to prototype and compare models</li><li>Any component can be edited in Python</li><li>A flow can be called as an API or MCP tool</li></ul></div><div class="danger"><p><strong>Limits</strong></p><ul><li>Few business-app connectors</li><li>Little built-in scheduling</li><li>Assumes some AI concepts</li></ul></div></div><div class="column"><h3>n8n</h3><div class="success"><p><strong>Strengths</strong></p><ul><li>Easy to connect everyday systems</li><li>Strong triggers, branching and retries</li><li>Large community and templates</li><li>Non-AI automation in the same tool</li></ul></div><div class="danger"><p><strong>Limits</strong></p><ul><li>Agent internals are less exposed</li><li>License restricts reselling or hosting it for others</li><li>Some team features need a paid plan</li></ul></div></div></div>
+</section>
+<section>
+<h2><span class="emoji">🧭</span> Which to choose</h2>
+<table>
+<tr><th>If you need to…</th><th>Choose</th></tr>
+<tr><td>Teach or learn how agents work</td><td>Langflow</td></tr>
+<tr><td>Prototype a chatbot over your documents</td><td>Langflow</td></tr>
+<tr><td>Run a task every morning, or when an email or form arrives</td><td>n8n</td></tr>
+<tr><td>Move data between CRM, ticketing, email and chat</td><td>n8n</td></tr>
+<tr><td>Add a designed agent to a business process</td><td>Both: n8n calls the Langflow flow through its API</td></tr>
+</table>
+</section>
+<section>
+<h2><span class="emoji">🔒</span> Before using either</h2>
+<ul><li>Both had critical security flaws disclosed in 2026. Keep them patched (Langflow 1.13.1 or later) and do not expose them to the internet unprotected.</li><li>Model usage is billed by the model provider, on top of either tool.</li><li>Check licenses and prices on the vendors’ pages before a purchase decision.</li></ul>
+</section>
+<section>
+<h2><span class="emoji">📚</span> Sources</h2>
+<ul class="src"><li><a target=_blank href="https://www.langflow.org/blog/langflow-1-14/">Langflow 1.14 release</a></li><li><a target=_blank href="https://www.langflow.org/blog/langflow-1-11/">Langflow 1.11 release</a></li><li><a target=_blank href="https://docs.n8n.io/changelog/release-notes-2.x">n8n release notes</a></li><li><a target=_blank href="https://docs.n8n.io/build/ways-of-building-workflows/connect-to-n8n-mcp-server">n8n MCP docs</a></li><li><a target=_blank href="https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools">n8n human-in-the-loop docs</a></li><li><a target=_blank href="https://openalternative.co/compare/langflow/vs/n8n">OpenAlternative comparison</a></li><li><a target=_blank href="https://www.rescana.com/post/langflow-oss-1-13-1-fixes-29-cves-including-unauthenticated-rce-cve-2026-120068-update-now">Langflow 1.13.1 security fixes</a></li><li><a target=_blank href="https://thehackernews.com/2026/03/critical-n8n-flaws-allow-remote-code.html">n8n security flaws</a></li></ul>
+<p class="src">Some rows, including strengths and limits, are judgment rather than sourced fact.</p>
+</section>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+<script>Reveal.initialize({width:1440,height:810,margin:0.03,minScale:0.4,maxScale:2.0,hash:true,controls:true,progress:true,center:true});</script>
+</body>
+</html>
