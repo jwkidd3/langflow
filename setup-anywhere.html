@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PP-06 Setup: run the labs on your own computer</title>
+<style>
+  body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c2430;max-width:860px;margin:0 auto;padding:28px 20px 80px}
+  h1{color:#14365c;font-size:30px;margin:0 0 4px}
+  h2{color:#14365c;font-size:22px;margin:38px 0 8px;padding-bottom:5px;border-bottom:2px solid #c9d4e2}
+  h3{font-size:17px;margin:18px 0 4px}
+  .sub{color:#5b6777;margin:0 0 18px}
+  .box{background:#eef3f9;border-left:5px solid #14365c;padding:10px 14px;border-radius:4px;margin:14px 0}
+  .warn{background:#fff4d6;border-left-color:#d9a400}
+  .fill{background:#fffbe6;border:1px dashed #c9a400;padding:10px 14px;border-radius:4px;margin:14px 0}
+  pre{background:#1f2733;color:#eef2f7;padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:15px;line-height:1.45;margin:8px 0}
+  code{background:#eef1f5;padding:1px 5px;border-radius:3px;font-size:.92em}
+  pre code{background:none;padding:0}
+  .tabs{display:flex;gap:6px;margin:14px 0 0}
+  .tabs button{border:1px solid #b8c4d4;background:#f4f7fb;padding:7px 14px;border-radius:6px 6px 0 0;font-size:15px;cursor:pointer}
+  .tabs button[aria-selected=true]{background:#14365c;color:#fff;border-color:#14365c}
+  .os{border:1px solid #b8c4d4;border-radius:0 6px 6px 6px;padding:4px 14px 10px}
+  .os[hidden]{display:none}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  th,td{border-bottom:1px solid #dbe2ec;padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:#14365c;color:#fff}
+  li{margin:3px 0}
+  @media print{.tabs{display:none}.os[hidden]{display:block}}
+</style>
+</head>
+<body>
+
+<h1>Run the labs on your own computer</h1>
+<p class="sub">PP-06 No-Code Agentic AI · Setup guide · about 30 minutes, once</p>
+
+<div class="box">The labs were written for the class workspace. This guide gives you the same thing on your own laptop, so you can do the labs at home, on a trip, or after the course. Do it once. After that, starting Langflow takes two commands.</div>
+
+<div class="fill"><b>Your instructor fills in this section.</b><br>
+Langflow version to install: <b>[VERSION, for example 1.14.1]</b><br>
+Model key: <b>[EACH STUDENT MAKES THEIR OWN / THE CLASS KEY IS …]</b><br>
+If you get stuck, ask: <b>[WHO TO ASK FOR HELP]</b></div>
+
+<h2>1. What you need</h2>
+<table>
+<tr><th style="width:28%">Item</th><th>Details</th></tr>
+<tr><td>A computer</td><td>Mac, Windows or Linux, with about 3 GB free disk space and 8 GB memory.</td></tr>
+<tr><td>Python</td><td>Version <b>3.11, 3.12 or 3.13</b>. Not 3.10 or older, and not 3.14 or newer: the install fails on those. 3.12 is the safest choice. Step 2 shows how to install it.</td></tr>
+<tr><td>Internet</td><td>For the install and for the AI model.</td></tr>
+<tr><td>An OpenRouter account and a card</td><td>Gives you a key so Langflow can use the class AI model. A small credit is enough. Step 3.</td></tr>
+<tr><td>The course kit</td><td>The <code>CourseKit</code> folder from your instructor. Unzip it somewhere you can find it, for example your Desktop.</td></tr>
+</table>
+
+<h2>2. Install Python</h2>
+<p>Python is the language Langflow is written in. You need version <b>3.11, 3.12 or 3.13</b>. Python 3.12 is the safest choice. Open a terminal first: on a Mac it is <b>Terminal</b> (press Cmd+Space, type Terminal); on Windows it is <b>PowerShell</b> (press the Windows key, type PowerShell).</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-os="mac">Mac / Linux</button>
+<button role="tab" aria-selected="false" data-os="win">Windows</button>
+</div>
+
+<div class="os os-mac">
+<h3>Mac</h3>
+<p>Check what you have:</p>
+<pre><code>python3 --version</code></pre>
+<p>A Mac often shows 3.9, which is <b>too old</b>. If you see 3.11, 3.12 or 3.13, go to step 3. Otherwise install 3.12 one of two ways:</p>
+<ol>
+<li><b>Installer (easiest):</b> go to <a href="https://www.python.org/downloads/">python.org/downloads</a>, open the list of releases, pick the latest <b>3.12.x</b>, download the <b>macOS installer</b>, open it, and click Continue until it finishes.</li>
+<li><b>Homebrew</b> (if you already use it): <code>brew install python@3.12</code></li>
+</ol>
+<p>Close the terminal, open a new one, and check:</p>
+<pre><code>python3.12 --version</code></pre>
+<p>It should print <code>Python 3.12.x</code>. From here on, type <code>python3.12</code> wherever this guide says Python.</p>
+<h3>Linux (Ubuntu or Debian)</h3>
+<pre><code>sudo apt update
+sudo apt install python3.12 python3.12-venv python3-pip
+python3.12 --version</code></pre>
+</div>
+<div class="os os-win" hidden>
+<h3>Windows</h3>
+<ol>
+<li>Go to <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a> and download the <b>Windows installer (64-bit)</b> for the latest <b>3.12.x</b>.</li>
+<li>Open it. On the first screen, <b>tick "Add python.exe to PATH"</b>, then click <b>Install Now</b>.</li>
+<li>When it finishes, close PowerShell, open a new one, and check:</li>
+</ol>
+<pre><code>python --version</code></pre>
+<p>It should print <code>Python 3.12.x</code>.</p>
+<ul>
+<li>If it opens the Microsoft Store instead, or prints an older version, try <code>py -3.12 --version</code>. If that works, type <code>py -3.12</code> wherever this guide says <code>python</code> in the commands that create the virtual environment.</li>
+<li>To stop the Store window opening: Settings ▸ Apps ▸ Advanced app settings ▸ App execution aliases ▸ turn off the two "python" entries.</li>
+</ul>
+</div>
+
+<h2>3. Get your model key (API key)</h2>
+<p>An API key is a long secret password that lets a program use an AI model and bills your account. Langflow needs one. The labs use the model <code>~google/gemini-flash-latest</code> through OpenRouter.</p>
+<div class="fill"><b>Your instructor chooses one:</b> (a) you make your own key, steps below; or (b) you are given a key. For (b), skip to "Save the key", and use the key you were given.</div>
+
+<h3>Make your own key</h3>
+<ol>
+<li>Go to <a href="https://openrouter.ai">openrouter.ai</a> and choose <b>Sign in</b> ▸ create an account with your email.</li>
+<li>Open <b>Settings</b> ▸ <b>Credits</b> and add a small amount of credit with a card. The labs use very little. Credit is what the model uses up: with none, the Agent returns an error.</li>
+<li>Open <b>Settings</b> ▸ <b>Keys</b> ▸ <b>Create API Key</b>.</li>
+<li>Fill in the form:
+  <ul>
+  <li><b>Name:</b> <code>pp06</code></li>
+  <li><b>Credit limit:</b> a small cap, for example 5 dollars. When the key reaches it, it stops working. This protects you if the key leaks.</li>
+  <li><b>Expiry</b> (if offered): a date after the course ends.</li>
+  </ul></li>
+<li>Click <b>Create</b>. <b>Copy the key now.</b> It is shown once and can't be shown again.</li>
+</ol>
+
+<h3>Save the key</h3>
+<ul>
+<li>Paste it into a password manager, or a note only you can open. Not into email, chat, a shared document or a screenshot.</li>
+<li>You will paste it into Langflow in step 6.</li>
+</ul>
+
+<h3>Check or change a key later</h3>
+<ul>
+<li>See use and remaining limit: openrouter.ai ▸ <b>Keys</b>.</li>
+<li><b>Lost it, or think it leaked:</b> on the Keys page, delete it, make a new one, and paste the new one into Langflow (step 6). Deleting the key in Langflow alone does not stop the old key working.</li>
+<li>When the course is over: delete the key.</li>
+</ul>
+
+<h3>Other providers (optional)</h3>
+<p>Langflow also works with other model providers. The labs are written for the OpenRouter model, so use these only if your instructor says so. Each gives you a key the same way: sign up, add credit, create a key, copy it once.</p>
+<table>
+<tr><th style="width:28%">Provider</th><th>Where</th></tr>
+<tr><td>Anthropic (Claude)</td><td>console.anthropic.com ▸ API Keys</td></tr>
+<tr><td>OpenAI</td><td>platform.openai.com ▸ API keys</td></tr>
+<tr><td>Google (Gemini)</td><td>aistudio.google.com ▸ Get API key</td></tr>
+</table>
+<div class="box warn"><b>Keep the key private.</b> Anyone who has it can spend your credit. Don't share an exported flow that has it inside. If it leaks, delete it on the Keys page and make a new one.</div>
+
+<h2>4. Set up a virtual environment and install Langflow</h2>
+<div class="box"><b>What is a virtual environment?</b> A private folder that holds the add-on packages for one project. Langflow installs hundreds of them. Keeping them in their own folder means they can't clash with anything else on your computer, and you can delete the folder to start over. You create it once, then <b>switch it on</b> each time you open a new terminal.</div>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-os="mac">Mac / Linux</button>
+<button role="tab" aria-selected="false" data-os="win">Windows</button>
+</div>
+
+<div class="os os-mac">
+<h3>A. Create it (once)</h3>
+<pre><code>python3.12 -m venv ~/langflow-env</code></pre>
+<p>This makes a folder called <code>langflow-env</code> in your home folder. It takes a few seconds and prints nothing.</p>
+<h3>B. Switch it on (every new terminal)</h3>
+<pre><code>source ~/langflow-env/bin/activate</code></pre>
+<p>Your prompt now starts with <code>(langflow-env)</code>. That means it is on.</p>
+<h3>C. Check it is the right Python</h3>
+<pre><code>python --version
+which python</code></pre>
+<p>The first line should say 3.11, 3.12 or 3.13, and the second should contain <code>langflow-env</code>. If not, run step B again.</p>
+<h3>D. Update the installer tool (once)</h3>
+<pre><code>python -m pip install --upgrade pip</code></pre>
+<h3>E. Install Langflow (once, takes a few minutes)</h3>
+<pre><code>pip install langflow==[VERSION]</code></pre>
+<p>Use the version your instructor wrote above. Lots of text scrolls past. It has finished when the prompt comes back. Check with <code>pip show langflow</code>.</p>
+<h3>F. Choose your sign-in (every time)</h3>
+<pre><code>export LANGFLOW_SUPERUSER=admin
+export LANGFLOW_SUPERUSER_PASSWORD='choose-a-password'</code></pre>
+<h3>G. Start Langflow</h3>
+<pre><code>langflow run</code></pre>
+<h3>Switching off, and starting over</h3>
+<ul>
+<li>Switch it off: <code>deactivate</code>.</li>
+<li>Start over if the install went wrong: <code>deactivate</code>, then <code>rm -rf ~/langflow-env</code>, then repeat A to E.</li>
+</ul>
+</div>
+
+<div class="os os-win" hidden>
+<h3>A. Create it (once)</h3>
+<pre><code>python -m venv $HOME\langflow-env</code></pre>
+<p>This makes a folder called <code>langflow-env</code> in your user folder. It takes a few seconds and prints nothing. (If you needed <code>py -3.12</code> in step 2, use <code>py -3.12 -m venv $HOME\langflow-env</code>.)</p>
+<h3>B. Switch it on (every new PowerShell)</h3>
+<pre><code>$HOME\langflow-env\Scripts\Activate.ps1</code></pre>
+<p>Your prompt now starts with <code>(langflow-env)</code>. That means it is on. If Windows says scripts are disabled, run this once, answer <b>Y</b>, then repeat B:</p>
+<pre><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre>
+<h3>C. Check it is the right Python</h3>
+<pre><code>python --version
+(Get-Command python).Source</code></pre>
+<p>The first line should say 3.11, 3.12 or 3.13, and the second should contain <code>langflow-env</code>. If not, run step B again.</p>
+<h3>D. Update the installer tool (once)</h3>
+<pre><code>python -m pip install --upgrade pip</code></pre>
+<h3>E. Install Langflow (once, takes a few minutes)</h3>
+<pre><code>pip install langflow==[VERSION]</code></pre>
+<p>Use the version your instructor wrote above. Lots of text scrolls past. It has finished when the prompt comes back. Check with <code>pip show langflow</code>.</p>
+<h3>F. Choose your sign-in (every time)</h3>
+<pre><code>$env:LANGFLOW_SUPERUSER = "admin"
+$env:LANGFLOW_SUPERUSER_PASSWORD = "choose-a-password"</code></pre>
+<h3>G. Start Langflow</h3>
+<pre><code>langflow run</code></pre>
+<h3>Switching off, and starting over</h3>
+<ul>
+<li>Switch it off: <code>deactivate</code>.</li>
+<li>Start over if the install went wrong: <code>deactivate</code>, then <code>Remove-Item -Recurse -Force $HOME\langflow-env</code>, then repeat A to E.</li>
+</ul>
+</div>
+
+<p>Wait until the terminal stops scrolling. <b>Leave this window open.</b> Langflow stops if you close it.</p>
+
+<h2>5. Open Langflow</h2>
+<ol>
+<li>In your browser, go to <code>http://127.0.0.1:7860</code></li>
+<li>Sign in with the username <code>admin</code> and the password you chose.</li>
+<li>You see the <b>Projects</b> page. Create a project called <code>PP06</code>: this is "your class project" in the labs.</li>
+</ol>
+
+<h2>6. Connect the AI model</h2>
+<h3>Store the key once, as a global variable</h3>
+<ol>
+<li>Click your profile icon (top right) ▸ <b>Settings</b> ▸ <b>Global Variables</b> ▸ <b>Add New</b>.</li>
+<li><b>Name:</b> <code>OPENROUTER_API_KEY</code></li>
+<li><b>Type:</b> <b>Credential</b> (this hides the value).</li>
+<li><b>Value:</b> paste your key. Save.</li>
+</ol>
+<h3>Use it in a lab</h3>
+<ol>
+<li>On the Agent, open the <b>Language Model</b> dropdown and choose <code>~google/gemini-flash-latest</code> (OpenRouter).</li>
+<li>In the key field, click the small globe icon and choose <code>OPENROUTER_API_KEY</code>. This beats pasting the key into every flow, and it keeps the key out of flows you export.</li>
+</ol>
+<p>If your version has <b>Settings ▸ Model Providers</b>, you can enter the OpenRouter key there once instead.</p>
+<p>The menus may be named a little differently in your version. If you can't find a setting, look in Settings, or paste the key into the Agent's key field when it asks.</p>
+
+<h2>7. Test it (5 minutes)</h2>
+<ol>
+<li>In the <code>PP06</code> project: <b>New Flow</b> ▸ <b>Blank Flow</b>.</li>
+<li>From the left list, drag in <b>Chat Input</b>, <b>Agent</b> and <b>Chat Output</b>.</li>
+<li>Connect <b>Chat Input</b> ▸ <b>Agent</b> (Input), and <b>Agent</b> (Response) ▸ <b>Chat Output</b>.</li>
+<li>Check the Agent's Language Model is set. Open <b>Playground</b> and send <code>Say hello in five words.</code></li>
+</ol>
+<p>A short reply means you're ready. An error is almost always the key: see the fixes below.</p>
+
+<h2>8. Using the labs at home</h2>
+<table>
+<tr><th style="width:36%">The lab says</th><th>At home, do this</th></tr>
+<tr><td>Open the class Langflow address</td><td>Open <code>http://127.0.0.1:7860</code>.</td></tr>
+<tr><td>Sign in with your username and password</td><td>Use <code>admin</code> and the password you chose.</td></tr>
+<tr><td>Open your class project</td><td>Open your <code>PP06</code> project.</td></tr>
+<tr><td><code>Desktop ▸ CourseKit ▸ assets ▸ …</code></td><td>Browse to wherever you unzipped <code>CourseKit</code>, then <code>assets</code>.</td></tr>
+<tr><td>Your instructor imports a flow for you</td><td>Drag the <code>.json</code> file from <code>CourseKit/assets</code> onto the Projects page.</td></tr>
+<tr><td>Amazon WorkSpaces keyboard and Select All tips</td><td>Skip. They only apply to the class computers.</td></tr>
+</table>
+<p>Open the lab guides in <code>CourseKit/labs</code> by double-clicking them (start with <code>00-intro.html</code>). Use your own browser.</p>
+
+<h2>9. Every time you come back</h2>
+<ol>
+<li>Open a terminal and switch on the virtual environment (step 4B).</li>
+<li>Choose your sign-in (step 4F).</li>
+<li>Run <code>langflow run</code> and open <code>http://127.0.0.1:7860</code>.</li>
+<li>To stop: click the terminal and press <b>Ctrl+C</b>.</li>
+</ol>
+<p>Your flows are saved on your computer between sessions.</p>
+
+<h2>10. If something goes wrong</h2>
+<table>
+<tr><th style="width:38%">You see</th><th>Do this</th></tr>
+<tr><td><code>Failed to build 'pandas'</code>, <code>pkg_resources</code>, or "requires a different Python"</td><td>Your Python is too new or too old. Install 3.12 (step 2), delete the <code>langflow-env</code> folder, and repeat step 4A to 4E.</td></tr>
+<tr><td><code>Username and password must be set</code></td><td>You skipped the two sign-in lines. Run them, then <code>langflow run</code> again.</td></tr>
+<tr><td><code>langflow: command not found</code> or <code>pip: command not found</code></td><td>The virtual environment isn't switched on (no <code>(langflow-env)</code> at the start of the prompt). Run step 4B, then try again.</td></tr>
+<tr><td><code>Address already in use</code></td><td>Another Langflow is running. Close it, or start this one on another port: <code>langflow run --port 7861</code> and open that port instead.</td></tr>
+<tr><td>Can't sign in</td><td>Use the username and password you set <i>this time</i>. If you changed them, open Settings ▸ account, or ask your instructor how to reset the data.</td></tr>
+<tr><td>Agent error mentioning 401, "unauthorized" or "key"</td><td>The key is missing, mistyped, deleted or expired. Make a new one (step 3) and update the global variable (step 6).</td></tr>
+<tr><td>Error mentioning 402, "credits" or "limit"</td><td>The account has no credit, or the key hit its credit limit. Add credit, or raise the limit on the Keys page.</td></tr>
+<tr><td>Model not in the list</td><td>Type <code>~google/gemini-flash-latest</code> exactly, with the <code>~</code>. Check the OpenRouter key was saved (step 6).</td></tr>
+<tr><td>A button or menu isn't where the lab says</td><td>Your version may differ from the class one. Look for the same name nearby, and tell your instructor which step.</td></tr>
+</table>
+
+<h2>11. Good habits</h2>
+<ul>
+<li>Use <b>made-up data only</b>. Never put real customer, member or personal information into a flow.</li>
+<li>Keep Langflow on your own computer. Don't make it reachable from the internet.</li>
+<li>Update Langflow only when your instructor says so. A new version can change the steps.</li>
+<li>When you're finished with the course, delete your OpenRouter key if you won't use it (step 3).</li>
+</ul>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var os=b.dataset.os;
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.os===os)});
+    document.querySelectorAll('.os-mac').forEach(function(e){e.hidden=os!=='mac'});
+    document.querySelectorAll('.os-win').forEach(function(e){e.hidden=os!=='win'});
+  });
+});
+</script>
+</body>
+</html>
